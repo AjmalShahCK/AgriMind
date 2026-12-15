@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriMind — Precision Agriculture & Intelligent Farming</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F7F5F0;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EFECE4;
+      --ink-primary: #16241D;
+      --ink-secondary: #4D5C54;
+      --ink-muted: #76857D;
+      --border-hairline: #DFD9CE;
+      --accent-forest: #1B4332;
+      --accent-forest-hover: #133024;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+    }
+
+    .font-editorial {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+
+    .tabular-readout {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .paper-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      box-shadow: 0 1px 2px rgba(22, 36, 29, 0.03), 0 8px 24px -12px rgba(22, 36, 29, 0.06);
+    }
+
+    /* Tactile Precision Range Sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      background: #E4DFD4;
+      border-radius: 999px;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #1B4332;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+      background: #133024;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #1B4332;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#1B4332] selection:text-[#F7F5F0]">
+
+  <!-- Minimalist Editorial Navigation -->
+  <nav class="sticky top-0 z-50 bg-[#F7F5F0]/90 backdrop-blur-md border-b border-[#DFD9CE]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="w-7 h-7 rounded-full bg-[#1B4332] text-[#F7F5F0] flex items-center justify-center">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21V9m0 0C12 5 8.5 3 4 3c0 4.5 2 8 8 6zm0 0c0-4 3.5-6 8-6 0 4.5-2 8-8 6z" />
+          </svg>
+        </span>
+        <span class="font-editorial text-2xl font-medium tracking-tight text-[#16241D]">AgriMind</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-[#4D5C54]">
+        <a href="#simulator" class="hover:text-[#16241D] transition">Field Simulator</a>
+        <a href="#applications" class="hover:text-[#16241D] transition">Core Applications</a>
+        <a href="#challenges" class="hover:text-[#16241D] transition">Adoption Challenges</a>
+      </div>
+
+      <a href="#simulator" class="px-4 py-2 rounded-full bg-[#1B4332] hover:bg-[#133024] text-[#F7F5F0] text-xs font-semibold tracking-wide transition">
+        Open Simulator
+      </a>
+    </div>
+  </nav>
+
+  <!-- Editorial Hero Section -->
+  <header class="pt-16 pb-14 sm:pt-24 sm:pb-20">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#2D6A4F] mb-4">
+          Machine Learning • Computer Vision • Drones • IoT Sensors
+        </p>
+        <h1 class="font-editorial text-4xl sm:text-6xl font-normal text-[#16241D] leading-[1.08] tracking-tight mb-6">
+          Transforming traditional farming into <span class="italic text-[#1B4332]">precision agriculture.</span>
+        </h1>
+        <p class="text-base sm:text-lg text-[#4D5C54] leading-relaxed max-w-2xl mb-9">
+          Artificial Intelligence collects and analyzes real-time field data—soil conditions, crop health, weather patterns, and water availability—helping farmers apply irrigation, fertilizers, and crop protection accurately to reduce waste and improve yields.
+        </p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#simulator" class="px-6 py-3 rounded-full bg-[#1B4332] hover:bg-[#133024] text-[#F7F5F0] text-sm font-semibold transition">
+            Launch Farm Simulator
+          </a>
+          <a href="#applications" class="px-6 py-3 rounded-full border border-[#CFC8B9] hover:border-[#16241D] text-[#16241D] text-sm font-semibold transition">
+            Read Field Overview
+          </a>
+        </div>
+      </div>
+
+      <!-- Architectural Key Metrics Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 border-y border-[#DFD9CE] mt-16 divide-y lg:divide-y-0 lg:divide-x divide-[#DFD9CE]">
+        <div class="py-6 lg:pr-6">
+          <p class="font-editorial text-3xl sm:text-4xl text-[#16241D]">Up to 40%</p>
+          <p class="text-xs text-[#5D6D65] mt-1.5 leading-relaxed">Water conserved through automated moisture-triggered irrigation</p>
+        </div>
+        <div class="py-6 lg:px-6">
+          <p class="font-editorial text-3xl sm:text-4xl text-[#16241D]">Early Stage</p>
+          <p class="text-xs text-[#5D6D65] mt-1.5 leading-relaxed">Disease, pest & nutrient deficiency detection via computer vision</p>
+        </div>
+        <div class="py-6 lg:px-6">
+          <p class="font-editorial text-3xl sm:text-4xl text-[#16241D]">Zone-Exact</p>
+          <p class="text-xs text-[#5D6D65] mt-1.5 leading-relaxed">Targeted fertilizer micro-dosing & autonomous weeding robotics</p>
+        </div>
+        <div class="py-6 lg:pl-6">
+          <p class="font-editorial text-3xl sm:text-4xl text-[#16241D]">24/7 Telemetry</p>
+          <p class="text-xs text-[#5D6D65] mt-1.5 leading-relaxed">Continuous field sensor, drone & satellite weather synthesis</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Interactive Python/Flask Precision Farming Simulator -->
+  <section id="simulator" class="py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.14em] text-[#2D6A4F]">Interactive Flask Decision Engine</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl text-[#16241D] mt-1.5">Precision Farming & Smart Irrigation Console</h2>
+          <p class="text-sm text-[#4D5C54] mt-1.5 max-w-xl">
+            Adjust simulated IoT field sensor readings below to compute real-time irrigation schedules, NPK fertilizer dosages, and pathogen risk assessments.
+          </p>
+        </div>
+
+        <!-- Clean Scenario Presets -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-medium text-[#76857D] mr-1">Scenarios:</span>
+          <button onclick="applyPreset('drought')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#FDF3E7] text-[#9A4E1C] border border-[#EED6B8] hover:bg-[#FAE7D0] transition">
+            Dry Soil
+          </button>
+          <button onclick="applyPreset('optimal')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#E8F2EC] text-[#1B4332] border border-[#C6DFD0] hover:bg-[#D9EAE0] transition">
+            Optimal Field
+          </button>
+          <button onclick="applyPreset('humid')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#FBECEB] text-[#9E2A2B] border border-[#ECC8C5] hover:bg-[#F7DCDA] transition">
+            Blight Risk
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        <!-- Left Instrument Panel: IoT Sensor Controls -->
+        <div class="lg:col-span-5 paper-card rounded-2xl p-6 sm:p-8">
+          <div class="flex items-center justify-between pb-4 mb-6 border-b border-[#EFECE4]">
+            <h3 class="text-base font-bold text-[#16241D]">Field Sensor Telemetry</h3>
+            <span class="inline-flex items-center gap-1.5 text-xs font-medium text-[#2D6A4F]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#2D6A4F]"></span> Live Python API
+            </span>
+          </div>
+
+          <div class="space-y-6">
+            <div>
+              <label for="crop" class="block text-xs font-semibold uppercase tracking-wider text-[#5D6D65] mb-2">Cultivar Selection</label>
+              <select id="crop" onchange="executeAnalysis()" class="w-full rounded-xl border border-[#D8D1C3] bg-[#FAF8F4] px-3.5 py-2.5 text-sm font-semibold text-[#16241D] focus:outline-none focus:border-[#1B4332] transition">
+                <option value="rice">Paddy / Rice (High Moisture Crop)</option>
+                <option value="wheat">Wheat (Temperate Cereal)</option>
+                <option value="tomato">Tomato (Horticulture / Blight Sensitive)</option>
+                <option value="cotton">Cotton (Cash Crop)</option>
+              </select>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm mb-2">
+                <span class="font-medium text-[#37463E]">Soil Moisture</span>
+                <span id="moisture-val" class="font-bold text-[#1B4332] tabular-readout">52%</span>
+              </div>
+              <input id="moisture" type="range" min="10" max="95" value="52" oninput="updateLabel('moisture', '%'); runAnalysis()">
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm mb-2">
+                <span class="font-medium text-[#37463E]">Ambient Temperature</span>
+                <span id="temp-val" class="font-bold text-[#1B4332] tabular-readout">29°C</span>
+              </div>
+              <input id="temp" type="range" min="8" max="45" value="29" oninput="updateLabel('temp', '°C'); runAnalysis()">
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm mb-2">
+                <span class="font-medium text-[#37463E]">Relative Humidity</span>
+                <span id="humidity-val" class="font-bold text-[#1B4332] tabular-readout">68%</span>
+              </div>
+              <input id="humidity" type="range" min="20" max="98" value="68" oninput="updateLabel('humidity', '%'); runAnalysis()">
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm mb-2">
+                <span class="font-medium text-[#37463E]">Soil Nitrogen (NPK)</span>
+                <span id="nitrogen-val" class="font-bold text-[#1B4332] tabular-readout">75 mg/kg</span>
+              </div>
+              <input id="nitrogen" type="range" min="10" max="150" value="75" oninput="updateLabel('nitrogen', ' mg/kg'); runAnalysis()">
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm mb-2">
+                <span class="font-medium text-[#37463E]">48-Hour Rain Forecast</span>
+                <span id="rain_forecast-val" class="font-bold text-[#1B4332] tabular-readout">4 mm</span>
+              </div>
+              <input id="rain_forecast" type="range" min="0" max="60" value="4" oninput="updateLabel('rain_forecast', ' mm'); runAnalysis()">
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Readout Panel: AI Prescriptions & Chart -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- Automated Irrigation -->
+            <div class="paper-card rounded-2xl p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-3">
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-[#76857D]">Automated Irrigation</span>
+                  <span id="irrigation-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#E8F2EC] text-[#1B4332]">
+                    Syncing...
+                  </span>
+                </div>
+                <p id="irrigation-liters" class="font-editorial text-3xl text-[#16241D] tabular-readout mt-1">0 L / ha</p>
+              </div>
+              <p id="irrigation-reason" class="text-xs text-[#4D5C54] mt-3 leading-relaxed">
+                Analyzing soil moisture telemetry...
+              </p>
+            </div>
+
+            <!-- Precision Fertilizer -->
+            <div class="paper-card rounded-2xl p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-3">
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-[#76857D]">Precision Fertilizer</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#EFECE4] text-[#4D5C54]">
+                    NPK Optimizer
+                  </span>
+                </div>
+                <p id="fertilizer-kg" class="font-editorial text-3xl text-[#16241D] tabular-readout mt-1">0 kg / ha</p>
+              </div>
+              <p id="fertilizer-advice" class="text-xs text-[#4D5C54] mt-3 leading-relaxed">
+                Calculating exact crop nutrient requirement...
+              </p>
+            </div>
+
+            <!-- Disease Prediction -->
+            <div class="paper-card rounded-2xl p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-3">
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-[#76857D]">Disease Prediction</span>
+                  <span id="disease-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#FDF3E7] text-[#9A4E1C]">
+                    Moderate
+                  </span>
+                </div>
+                <p id="disease-score" class="font-editorial text-3xl text-[#16241D] tabular-readout mt-1">35% Outbreak Risk</p>
+              </div>
+              <p id="disease-watch" class="text-xs text-[#4D5C54] mt-3 leading-relaxed">
+                Drone CV Target: Early Blight
+              </p>
+            </div>
+
+            <!-- Climate Risk -->
+            <div class="paper-card rounded-2xl p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-3">
+                  <span class="text-[11px] font-semibold uppercase tracking-wider text-[#76857D]">Climate Risk AI</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#EBF2F7] text-[#28536B]">
+                    Forecast Sync
+                  </span>
+                </div>
+                <p id="climate-alert" class="text-sm font-medium text-[#16241D] mt-2 leading-relaxed">
+                  Evaluating short-term and long-term atmospheric patterns...
+                </p>
+              </div>
+              <p class="text-[11px] text-[#76857D] mt-3">Satellite & meteorological risk model</p>
+            </div>
+          </div>
+
+          <!-- Efficiency Benchmark Chart -->
+          <div class="paper-card rounded-2xl p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-4">
+              <div>
+                <h4 class="text-sm font-bold text-[#16241D]">Resource Optimization Benchmark</h4>
+                <p class="text-xs text-[#5D6D65]">Traditional uniform farming baseline vs. AI precision management</p>
+              </div>
+            </div>
+            <div class="h-48">
+              <canvas id="efficiencyChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Applications (Editorial 2x2 Grid with Hairline Dividers) -->
+  <section id="applications" class="bg-white border-y border-[#DFD9CE] py-20">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="max-w-2xl mb-14">
+        <span class="text-xs font-semibold uppercase tracking-[0.14em] text-[#2D6A4F]">Core Domains</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl text-[#16241D] mt-2">Applications of AI in Agriculture</h2>
+        <p class="text-sm sm:text-base text-[#4D5C54] mt-2.5 leading-relaxed">
+          Beyond crop production, AI systems integrate sensors, computer vision, and predictive modeling to streamline resource usage, crop protection, and climate resilience.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 border-t border-l border-[#DFD9CE]">
+        <!-- Precision Farming -->
+        <div class="p-7 sm:p-9 border-r border-b border-[#DFD9CE]">
+          <h3 class="font-editorial text-2xl text-[#16241D] mt-1 mb-4">Precision Farming</h3>
+          <div class="space-y-3 text-sm text-[#4D5C54] leading-relaxed">
+            <p>
+              <strong class="font-semibold text-[#16241D]">Sensor Technologies:</strong> AI integrates with sensors, drones, satellites, and IoT devices to collect real-time data on soil moisture, temperature, crop growth, and weather conditions.
+            </p>
+            <p>
+              <strong class="font-semibold text-[#16241D]">Data Analysis:</strong> AI algorithms analyze collected data to guide irrigation schedules, pest control, and exact fertilizer quantities for specific crop areas.
+            </p>
+          </div>
+        </div>
+
+        <!-- Crop Monitoring & Management -->
+        <div class="p-7 sm:p-9 border-r border-b border-[#DFD9CE]">
+          <h3 class="font-editorial text-2xl text-[#16241D] mt-1 mb-4">Crop Monitoring & Management</h3>
+          <div class="space-y-3 text-sm text-[#4D5C54] leading-relaxed">
+            <p>
+              <strong class="font-semibold text-[#16241D]">Computer Vision & Disease Prediction:</strong> Analyzes satellite and drone imagery alongside historical data to identify diseases, pests, and nutrient deficiencies before severe damage occurs.
+            </p>
+            <p>
+              <strong class="font-semibold text-[#16241D]">Automated Weeding & Harvesting:</strong> Camera-equipped robots distinguish crops from weeds for chemical-free removal and identify ripe produce for efficient harvesting.
+            </p>
+          </div>
+        </div>
+
+        <!-- Climate Prediction & Risk Management -->
+        <div class="p-7 sm:p-9 border-r border-b border-[#DFD9CE]">
+          <h3 class="font-editorial text-2xl text-[#16241D] mt-1 mb-4">Climate Prediction & Risk Management</h3>
+          <div class="space-y-3 text-sm text-[#4D5C54] leading-relaxed">
+            <p>
+              <strong class="font-semibold text-[#16241D]">Climate Prediction:</strong> Processes weather data, satellite imagery, and atmospheric conditions to generate short-term and long-term forecasts for planning sowing, irrigation, and harvesting.
+            </p>
+            <p>
+              <strong class="font-semibold text-[#16241D]">Risk Management:</strong> Assesses risks of droughts, floods, and extreme weather events in advance so farmers can protect crops and livestock preventively.
+            </p>
+          </div>
+        </div>
+
+        <!-- Smart Irrigation Systems -->
+        <div class="p-7 sm:p-9 border-r border-b border-[#DFD9CE]">
+          <h3 class="font-editorial text-2xl text-[#16241D] mt-1 mb-4">Smart Irrigation Systems</h3>
+          <div class="space-y-3 text-sm text-[#4D5C54] leading-relaxed">
+            <p>
+              <strong class="font-semibold text-[#16241D]">Sensor-based Monitoring:</strong> AI-enabled field sensors continuously measure soil moisture, ambient temperature, humidity, and crop water requirements.
+            </p>
+            <p>
+              <strong class="font-semibold text-[#16241D]">Automated Irrigation:</strong> Algorithms dynamically adjust watering schedules—automatically stopping irrigation once sufficient soil moisture is detected to conserve water.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Challenges Section (Asymmetric Editorial Index) -->
+  <section id="challenges" class="py-20">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <!-- Sticky Left Intro -->
+        <div class="lg:col-span-4">
+          <div class="lg:sticky lg:top-24">
+            <h2 class="font-editorial text-3xl sm:text-4xl text-[#16241D] mt-2 leading-tight">
+              Challenges in the Application of AI in Agriculture
+            </h2>
+            <p class="text-sm text-[#4D5C54] mt-3 leading-relaxed">
+              Despite its potential to improve productivity and sustainability, widespread rural adoption faces five practical infrastructure and human hurdles.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Editorial Numbered List -->
+        <div class="lg:col-span-8 divide-y divide-[#DFD9CE] border-y border-[#DFD9CE]">
+          <div class="py-6 flex gap-5">
+            <span class="font-editorial text-xl text-[#9A4E1C] pt-0.5">01</span>
+            <div>
+              <h3 class="text-base font-bold text-[#16241D]">Limited Connectivity in Rural Areas</h3>
+              <p class="text-sm text-[#4D5C54] mt-1.5 leading-relaxed">
+                Many rural farming regions lack reliable internet connectivity, which impairs real-time sensor data transmission and reduces cloud AI system performance.
+              </p>
+            </div>
+          </div>
+
+          <div class="py-6 flex gap-5">
+            <span class="font-editorial text-xl text-[#9A4E1C] pt-0.5">02</span>
+            <div>
+              <h3 class="text-base font-bold text-[#16241D]">Limited Energy Infrastructure</h3>
+              <p class="text-sm text-[#4D5C54] mt-1.5 leading-relaxed">
+                Inconsistent electricity supply and lack of rural power infrastructure hinder continuous operation of AI technologies, gateways, and automated irrigation pumps.
+              </p>
+            </div>
+          </div>
+
+          <div class="py-6 flex gap-5">
+            <span class="font-editorial text-xl text-[#9A4E1C] pt-0.5">03</span>
+            <div>
+              <h3 class="text-base font-bold text-[#16241D]">Trust and Acceptance</h3>
+              <p class="text-sm text-[#4D5C54] mt-1.5 leading-relaxed">
+                Farmers may hesitate to rely on AI recommendations due to lack of transparency or a preference for traditional farming practices. Building awareness and trust is essential for wider adoption.
+              </p>
+            </div>
+          </div>
+
+          <div class="py-6 flex gap-5">
+            <span class="font-editorial text-xl text-[#9A4E1C] pt-0.5">04</span>
+            <div>
+              <h3 class="text-base font-bold text-[#16241D]">Weather Dependency</h3>
+              <p class="text-sm text-[#4D5C54] mt-1.5 leading-relaxed">
+                AI predictions depend heavily on accurate meteorological inputs; sudden climate shifts or unpredictable weather patterns can reduce prediction accuracy.
+              </p>
+            </div>
+          </div>
+
+          <div class="py-6 flex gap-5">
+            <span class="font-editorial text-xl text-[#9A4E1C] pt-0.5">05</span>
+            <div>
+              <h3 class="text-base font-bold text-[#16241D]">Dependency on Technology Providers</h3>
+              <p class="text-sm text-[#4D5C54] mt-1.5 leading-relaxed">
+                Increased reliance on proprietary AI tools can create dependency on technology companies, exposing farmers to service disruptions, cost increases, or discontinued support.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minimalist Footer -->
+  <footer class="border-t border-[#DFD9CE] bg-[#EFECE4]/60 py-10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#5D6D65]">
+      <div class="flex items-center gap-2">
+        <span class="font-editorial text-base font-medium text-[#16241D]">AgriMind</span>
+        <span>— Application of AI in Agriculture</span>
+      </div>
+      <p>Built with Python, Flask & Chart.js • Ready for Render Deployment</p>
+    </div>
+  </footer>
+
+  <!-- Interactive Frontend Logic (With 120ms Slider Debounce) -->
+  <script>
+    let chartInstance = null;
+    let debounceTimer = null;
+
+    function updateLabel(id, suffix) {
+      const val = document.getElementById(id).value;
+      document.getElementById(id + '-val').textContent = val + suffix;
+    }
+
+    function applyPreset(type) {
+      if (type === 'drought') {
+        document.getElementById('crop').value = 'wheat';
+        document.getElementById('moisture').value = 22;
+        document.getElementById('temp').value = 39;
+        document.getElementById('humidity').value = 28;
+        document.getElementById('nitrogen').value = 55;
+        document.getElementById('rain_forecast').value = 0;
+      } else if (type === 'optimal') {
+        document.getElementById('crop').value = 'rice';
+        document.getElementById('moisture').value = 72;
+        document.getElementById('temp').value = 27;
+        document.getElementById('humidity').value = 64;
+        document.getElementById('nitrogen').value = 115;
+        document.getElementById('rain_forecast').value = 5;
+      } else if (type === 'humid') {
+        document.getElementById('crop').value = 'tomato';
+        document.getElementById('moisture').value = 78;
+        document.getElementById('temp').value = 31;
+        document.getElementById('humidity').value = 89;
+        document.getElementById('nitrogen').value = 85;
+        document.getElementById('rain_forecast').value = 44;
+      }
+      updateLabel('moisture', '%');
+      updateLabel('temp', '°C');
+      updateLabel('humidity', '%');
+      updateLabel('nitrogen', ' mg/kg');
+      updateLabel('rain_forecast', ' mm');
+      executeAnalysis();
+    }
+
+    function setBadgeStyle(el, color) {
+      el.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold ';
+      if (color === 'emerald') el.className += 'bg-[#E8F2EC] text-[#1B4332]';
+      else if (color === 'amber') el.className += 'bg-[#FDF3E7] text-[#9A4E1C]';
+      else if (color === 'rose') el.className += 'bg-[#FBECEB] text-[#9E2A2B]';
+      else el.className += 'bg-[#EBF2F7] text-[#28536B]';
+    }
+
+    function runAnalysis() {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(executeAnalysis, 120);
+    }
+
+    async function executeAnalysis() {
+      clearTimeout(debounceTimer);
+
+      const payload = {
+        crop: document.getElementById('crop').value,
+        moisture: document.getElementById('moisture').value,
+        temp: document.getElementById('temp').value,
+        humidity: document.getElementById('humidity').value,
+        nitrogen: document.getElementById('nitrogen').value,
+        rain_forecast: document.getElementById('rain_forecast').value
+      };
+
+      const response = await fetch('/api/analyze-farm', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await response.json();
+
+      // Update Irrigation Card
+      const irrBadge = document.getElementById('irrigation-badge');
+      irrBadge.textContent = data.irrigation.status;
+      setBadgeStyle(irrBadge, data.irrigation.badge);
+      document.getElementById('irrigation-liters').textContent =
+        data.irrigation.water_liters.toLocaleString() + ' L / ha';
+      document.getElementById('irrigation-reason').textContent = data.irrigation.reason;
+
+      // Update Fertilizer Card
+      document.getElementById('fertilizer-kg').textContent = data.fertilizer.kg_per_ha + ' kg / ha';
+      document.getElementById('fertilizer-advice').textContent = data.fertilizer.advice;
+
+      // Update Disease Card
+      const disBadge = document.getElementById('disease-badge');
+      disBadge.textContent = data.disease.level;
+      setBadgeStyle(disBadge, data.disease.badge);
+      document.getElementById('disease-score').textContent = data.disease.score + '% Outbreak Risk';
+      document.getElementById('disease-watch').textContent =
+        'Drone CV Target: ' + data.disease.watch;
+
+      // Update Climate Card
+      document.getElementById('climate-alert').textContent = data.climate.alert;
+
+      // Update Chart
+      updateChart(data.benchmarks.water_saved_pct, data.benchmarks.fert_saved_pct);
+    }
+
+    function updateChart(waterSaved, fertSaved) {
+      const ctx = document.getElementById('efficiencyChart').getContext('2d');
+      const traditional = [100, 100, 100];
+      const aiPrecision = [100 - waterSaved, 100 - fertSaved, 124];
+
+      if (chartInstance) {
+        chartInstance.data.datasets[1].data = aiPrecision;
+        chartInstance.update();
+        return;
+      }
+
+      chartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Water Consumed (%)', 'Fertilizer Used (%)', 'Crop Yield Index'],
+          datasets: [
+            {
+              label: 'Traditional Farming',
+              data: traditional,
+              backgroundColor: '#D6CFC2',
+              borderRadius: 5,
+              barPercentage: 0.65
+            },
+            {
+              label: 'AI Precision Farming',
+              data: aiPrecision,
+              backgroundColor: '#1B4332',
+              borderRadius: 5,
+              barPercentage: 0.65
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                color: '#4D5C54',
+                boxWidth: 11,
+                usePointStyle: true,
+                pointStyle: 'circle',
+                font: { family: 'Plus Jakarta Sans', size: 11, weight: '600' }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 140,
+              ticks: { color: '#76857D', font: { family: 'Plus Jakarta Sans', size: 11 } },
+              grid: { color: '#EFECE4' },
+              border: { display: false }
+            },
+            x: {
+              ticks: { color: '#37463E', font: { family: 'Plus Jakarta Sans', size: 11, weight: '500' } },
+              grid: { display: false },
+              border: { color: '#DFD9CE' }
+            }
+          }
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', executeAnalysis);
+  </script>
+</body>
+</html>
